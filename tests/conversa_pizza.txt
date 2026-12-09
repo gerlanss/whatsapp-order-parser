@@ -1,0 +1,6 @@
+[19:30, 09/12/2026] Ana: boa noite, quero pedir uma pizza
+[19:31, 09/12/2026] Ana: 1 pizza de calabresa grande - R$ 45,90
+[19:31, 09/12/2026] Ana: 1 refrigerante 2 litros - R$ 10,00
+[19:32, 09/12/2026] Ana: total R$ 55,90
+[19:32, 09/12/2026] Ana: entrega na Av. Ville Roy, 456, São Pedro
+[19:33, 09/12/2026] Ana: meu nome é Ana Souza

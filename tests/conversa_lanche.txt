@@ -1,0 +1,6 @@
+[09:02, 09/12/2026] Carlos: bom dia!
+[09:02, 09/12/2026] Carlos: quero fazer um pedido
+[09:03, 09/12/2026] Carlos: 2x X-Burguer - R$ 18,90
+[09:03, 09/12/2026] Carlos: 1 batata frita grande - R$ 15,00
+[09:04, 09/12/2026] Carlos: endereço: Rua das Flores, 123, Centro, Boa Vista
+[09:04, 09/12/2026] Carlos: pagamento no pix
