@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Testes do parser de pedidos de WhatsApp.
+"""WhatsApp order parser tests.
 
-Roda o parser nas conversas sintéticas em tests/ e verifica os campos
-extraídos. Uso:
+Runs the parser on the synthetic conversations in tests/ and checks the
+extracted fields. Usage:
 
     python test_parser.py
 """
@@ -15,12 +15,12 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 PARSER = BASE / "parser.py"
 
-# (arquivo, verificações esperadas)
-# Cada verificação é (caminho no JSON, valor esperado ou função de checagem).
+# (file, expected checks)
+# Each check is (path in the JSON, expected value or check function).
 CASOS = [
     (
         "tests/conversa_lanche.txt",
-        "Pedido de lanche: 2 itens com preço, endereço, sem total explícito",
+        "Snack order: 2 items with price, address, no explicit total",
         [
             ("cliente", "Carlos"),
             ("itens", lambda itens: len(itens) == 2),
@@ -35,13 +35,13 @@ CASOS = [
                 and i["preco_unitario"] == 15.0 for i in itens)),
             ("endereco", lambda e: e is not None
              and "Rua das Flores, 123" in e),
-            # Total calculado a partir dos subtotais (37,80 + 15,00).
+            # Total computed from the subtotals (37.80 + 15.00).
             ("total", 52.8),
         ],
     ),
     (
         "tests/conversa_pizza.txt",
-        "Pedido de pizza: total explícito, cliente por nome",
+        "Pizza order: explicit total, customer by name",
         [
             ("cliente", "Ana Souza"),
             ("itens", lambda itens: len(itens) == 2),
@@ -59,7 +59,7 @@ CASOS = [
     ),
     (
         "tests/conversa_observacao.txt",
-        "Pedido com observação e quantidade por extenso",
+        "Order with a note and a spelled-out quantity",
         [
             ("cliente", "João"),
             ("itens", lambda itens: len(itens) == 2),
@@ -84,7 +84,7 @@ def rodar_parser(arquivo):
         [sys.executable, str(PARSER), str(BASE / arquivo)],
         capture_output=True, text=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"parser falhou em {arquivo}:\n{proc.stderr}")
+        raise RuntimeError(f"parser failed on {arquivo}:\n{proc.stderr}")
     return json.loads(proc.stdout)
 
 
@@ -96,10 +96,10 @@ def main():
         try:
             resultado = rodar_parser(arquivo)
         except Exception as exc:  # noqa: BLE001 - reporta e segue
-            print(f"  ERRO ao rodar o parser: {exc}")
+            print(f"  ERROR running the parser: {exc}")
             falharam += len(checagens)
             continue
-        print(f"  saída: {json.dumps(resultado, ensure_ascii=False)}")
+        print(f"  output: {json.dumps(resultado, ensure_ascii=False)}")
         for campo, esperado in checagens:
             valor = resultado.get(campo)
             ok = esperado(valor) if callable(esperado) else valor == esperado
@@ -108,10 +108,10 @@ def main():
                 print(f"  PASS  {detalhe}")
                 passaram += 1
             else:
-                print(f"  FAIL  {detalhe} (esperado: {esperado!r})")
+                print(f"  FAIL  {detalhe} (expected: {esperado!r})")
                 falharam += 1
 
-    print(f"\nResultado: {passaram} passaram, {falharam} falharam.")
+    print(f"\nResult: {passaram} passed, {falharam} failed.")
     return 1 if falharam else 0
 
 
